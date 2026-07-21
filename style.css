@@ -1,0 +1,506 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-image: url('fondo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  padding: 1.5rem 0.8rem 4rem 0.8rem;
+  color: #2c2523;
+  overflow-x: hidden;
+}
+
+/* Pétalos Cayendo */
+#petals-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  border-radius: 50% 0 50% 50%;
+  opacity: 0.85;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Corazones al tocar */
+.touch-heart {
+  position: fixed;
+  font-size: 1.2rem;
+  pointer-events: none;
+  z-index: 9999;
+  animation: floatUp 0.8s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+  100% { opacity: 0; transform: translate(-50%, -80px) scale(1.3); }
+}
+
+/* Controles Flotantes Superiores */
+.top-controls {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+  display: flex;
+  gap: 10px;
+}
+
+.btn-control {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(122, 48, 72, 0.2);
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn-control:active {
+  transform: scale(0.9);
+}
+
+.btn-control.playing {
+  background: linear-gradient(135deg, #d4829c, #ba6b84);
+  color: #fff;
+  animation: pulseMusic 2s infinite ease-in-out;
+}
+
+@keyframes pulseMusic {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(186, 107, 132, 0.5); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(186, 107, 132, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(186, 107, 132, 0); }
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  font-size: 2.1rem;
+  color: #7a3048;
+  text-shadow: 0 1px 3px rgba(255,255,255,0.8);
+}
+
+.header p {
+  color: #5a3843;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* --- LISTONES LATERALES --- */
+.sidebar-ribbon {
+  display: none;
+}
+
+@media (min-width: 1050px) {
+  .sidebar-ribbon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 250px;
+    background: rgba(255, 253, 248, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    padding: 1.6rem 1.2rem;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(122, 48, 72, 0.15);
+    z-index: 100;
+    text-align: center;
+  }
+
+  .ribbon-left { left: 30px; }
+  .ribbon-right { right: 30px; }
+
+  .ribbon-tag {
+    background: #ba6b84;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.3rem 0.9rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .sidebar-ribbon p {
+    font-family: 'Caveat', cursive;
+    font-size: 1.7rem;
+    color: #3b2029;
+    line-height: 1.35;
+    margin-bottom: 0.6rem;
+  }
+
+  .verse-author {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ba6b84;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .btn-ribbon-action {
+    background: rgba(186, 107, 132, 0.15);
+    border: 1px solid #ba6b84;
+    color: #7a3048;
+    padding: 0.4rem 0.9rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-ribbon-action:hover {
+    background: #ba6b84;
+    color: #fff;
+  }
+
+  .ribbon-stat {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #7a3048;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: #6a4a55;
+  }
+
+  .ribbon-quote {
+    font-size: 0.9rem;
+    color: #6a4a55;
+    font-style: italic;
+  }
+}
+
+/* --- Layout Principal --- */
+.container {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 850px) {
+  .container {
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 2.5rem;
+  }
+
+  .editor-card {
+    position: sticky;
+    top: 20px;
+  }
+}
+
+/* Tarjeta Principal */
+.editor-card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 1.3rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 25px rgba(122, 48, 72, 0.12);
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.editor-card h2, .poems-feed h2 {
+  font-size: 1.2rem;
+  color: #7a3048;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.btn-inspire {
+  background: rgba(186, 107, 132, 0.15);
+  border: 1px solid #ba6b84;
+  color: #7a3048;
+  padding: 0.3rem 0.7rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-inspire:active {
+  background-color: #ba6b84;
+  color: #fff;
+}
+
+#poem-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  padding: 0.85rem;
+  border-radius: 12px;
+  border: 1px solid #e2cad2;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #2c2523;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  outline: none;
+}
+
+.btn-publish {
+  background: linear-gradient(135deg, #d4829c, #ba6b84);
+  color: #fff;
+  border: none;
+  padding: 0.85rem;
+  border-radius: 18px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(186, 107, 132, 0.3);
+}
+
+/* Previsualización Live */
+.live-preview {
+  margin-top: 1.2rem;
+  background: rgba(255, 253, 248, 0.85);
+  padding: 1.2rem;
+  border-radius: 15px;
+  border: 1px dashed #ba6b84;
+  position: relative;
+  text-align: center;
+}
+
+.preview-badge {
+  position: absolute;
+  top: -10px;
+  right: 15px;
+  background: #ba6b84;
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.live-preview h3 {
+  font-size: 1.1rem;
+  color: #7a3048;
+  margin-bottom: 0.5rem;
+}
+
+.live-preview p {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: #2c2523;
+  white-space: pre-line;
+}
+
+/* SOBRE DE CARTA */
+.envelope-wrapper {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(5px);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  padding: 1.2rem;
+  box-shadow: 0 6px 20px rgba(122, 48, 72, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.envelope-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.envelope-title {
+  font-weight: 600;
+  color: #7a3048;
+  font-size: 1.05rem;
+}
+
+.envelope-seal {
+  background: #ba6b84;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(186, 107, 132, 0.4);
+}
+
+.letter-content {
+  display: none;
+}
+
+.envelope-wrapper.open .letter-content {
+  display: block;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #e2cad2;
+}
+
+.letter-content p {
+  font-family: 'Caveat', cursive;
+  font-size: 1.7rem;
+  line-height: 1.4;
+  color: #2c2523;
+  white-space: pre-line;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.poem-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #7a636b;
+  padding-top: 0.5rem;
+}
+
+.poem-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-action {
+  background: #fff;
+  border: 1px solid #d8bfc7;
+  color: #7a3048;
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* MODO NOCHE 🌙 */
+body.dark-mode {
+  background-image: linear-gradient(rgba(15, 12, 25, 0.85), rgba(15, 12, 25, 0.85)), url('fondo.jpg');
+  color: #f0e6ed;
+}
+
+body.dark-mode .header h1 {
+  color: #f1b3c4;
+  text-shadow: 0 0 10px rgba(241, 179, 196, 0.3);
+}
+
+body.dark-mode .header p { color: #d1b2c4; }
+
+body.dark-mode .editor-card,
+body.dark-mode .envelope-wrapper,
+body.dark-mode .sidebar-ribbon {
+  background: rgba(25, 18, 35, 0.85);
+  border-color: rgba(241, 179, 196, 0.2);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .editor-card h2,
+body.dark-mode .poems-feed h2,
+body.dark-mode .envelope-title,
+body.dark-mode .stat-number,
+body.dark-mode .sidebar-ribbon p,
+body.dark-mode .verse-author,
+body.dark-mode .btn-inspire { color: #f1b3c4; }
+
+body.dark-mode input[type="text"],
+body.dark-mode textarea {
+  background-color: rgba(15, 10, 20, 0.7);
+  border-color: #5c3848;
+  color: #fff;
+}
+
+body.dark-mode .live-preview {
+  background: rgba(35, 25, 45, 0.85);
+  border-color: #8a4860;
+}
+
+body.dark-mode .live-preview h3,
+body.dark-mode .live-preview p,
+body.dark-mode .letter-content p { color: #f8e5ee; }
+
+body.dark-mode .btn-control {
+  background: rgba(35, 25, 45, 0.8);
+  border-color: rgba(241, 179, 196, 0.3);
+  color: #fff;
+}
+
+#stars-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  display: none;
+}
+
+body.dark-mode #stars-container { display: block; }
+
+.star {
+  position: absolute;
+  background-color: #fff;
+  border-radius: 50%;
+  animation: twinkle linear infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.2; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2); }
+}

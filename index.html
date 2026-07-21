@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Rincón Poético de tu Alma ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Contenedor de Pétalos de Rosa -->
+  <div id="petals-container"></div>
+  <!-- Contenedor de Estrellas para el Modo Noche -->
+  <div id="stars-container"></div>
+
+  <!-- Controles Flotantes Superiores -->
+  <div class="top-controls">
+    <button id="btn-music" class="btn-control" onclick="toggleMusic()" title="Reproducir música">🎵</button>
+    <button id="btn-theme" class="btn-control" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+  </div>
+
+  <!-- Audio de Fondo (asegurate de tener musica.mp3 en la carpeta o usar un link) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="anathyng.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Encabezado -->
+  <header class="header">
+    <h1>El Rincón Poético</h1>
+    <p>Un espacio para guardar versos, cartas y sentimientos ✨</p>
+  </header>
+
+  <!-- LISTÓN LATERAL IZQUIERDO (Versos Clásicos) -->
+  <aside class="sidebar-ribbon ribbon-left">
+    <span class="ribbon-tag">Poema del Día</span>
+    <p id="sidebar-verse-text">"Te quiero como se quieren ciertas cosas oscuras, secretamente, entre la sombra y el alma."</p>
+    <span id="sidebar-verse-author" class="verse-author">— Pablo Neruda</span>
+    <button class="btn-ribbon-action" onclick="changeQuote()">Otro Poema 🎲</button>
+  </aside>
+
+  <!-- LISTÓN LATERAL DERECHO (Estadísticas y Frase) -->
+  <aside class="sidebar-ribbon ribbon-right">
+    <span class="ribbon-tag">Tu Colección</span>
+    <div class="ribbon-stat">
+      <span id="total-letters" class="stat-number">0</span>
+      <span class="stat-label">Cartas Guardadas</span>
+    </div>
+    <p class="ribbon-quote">"Escribir es la manera más linda de guardar lo que sentimos."</p>
+  </aside>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="container">
+    
+    <!-- Tarjeta del Editor -->
+    <section class="editor-card">
+      <div class="editor-header">
+        <h2>Escribir una Carta</h2>
+        <button class="btn-inspire" onclick="getInspiration()">Inspiración 💡</button>
+      </div>
+
+      <form id="poem-form">
+        <input type="text" id="title-input" placeholder="Título de la carta..." required autocomplete="off">
+        <textarea id="content-input" rows="5" placeholder="Escribí tu poema o mensaje acá..." required></textarea>
+        <input type="text" id="author-input" placeholder="Tu nombre / Firma" autocomplete="off">
+        <button type="submit" class="btn-publish">Guardar Carta 💌</button>
+      </form>
+
+      <!-- Previsualización Live -->
+      <div class="live-preview">
+        <span class="preview-badge">Vista previa</span>
+        <h3 id="preview-title">Título del Poema</h3>
+        <p id="preview-content">Tu poema aparecerá acá...</p>
+      </div>
+    </section>
+
+    <!-- Listado de Poemas / Feed -->
+    <section class="poems-feed">
+      <h2>Cartas Recibidas & Escritas</h2>
+      <div id="poems-container">
+        <!-- Las cartas se generan dinámicamente con JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
